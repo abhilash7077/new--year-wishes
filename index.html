@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100b25">
+<title>Hello, 2027 ✨</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#51275f,#1b1238 48%,#0b091b);color:#fff8f0;font-family:system-ui,sans-serif;padding:30px 16px}main{max-width:650px;margin:auto}header{text-align:center;margin:20px 0 28px}.eyebrow{color:#ffd98a;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;font-weight:700}h1{font:500 clamp(2.8rem,10vw,5rem)/1 Georgia,serif;margin:16px 0}.shine{background:linear-gradient(90deg,#fff3c4,#ff9bc9,#fff3c4);background-clip:text;color:transparent}.sub{color:#d8cce9;line-height:1.6}.panel{background:#1c1438ed;border:1px solid #ffd98a55;border-radius:24px;padding:24px;box-shadow:0 22px 70px #0008}label{display:block;margin:14px 0 7px;color:#e9dff5;font-size:.9rem}input,textarea,select{width:100%;border:1px solid #66527f;border-radius:12px;background:#100b25;color:white;padding:13px;font:inherit}textarea{min-height:100px;resize:vertical}button{border:0;border-radius:30px;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer}.primary{background:linear-gradient(100deg,#ffcf7a,#ff91c6);color:#26112d}.secondary{background:#ffffff12;color:white;border:1px solid #ffffff44}.wide{width:100%;margin-top:20px}.result{display:none;text-align:center;margin-top:22px}.wish{padding:30px 20px;border-radius:20px;background:linear-gradient(145deg,#392052,#17112e);border:1px solid #ffd98a88}.emoji{font-size:2.5rem}h2{font:500 clamp(2rem,7vw,3rem) Georgia,serif;color:#ffd98a;margin:12px 0}#wishtext{white-space:pre-wrap;line-height:1.7}.from{color:#ffadd1;font-weight:700}.actions{display:flex;gap:10px;margin-top:14px}.actions button{flex:1}.tiny,footer{text-align:center;color:#a99bbd;font-size:.78rem;margin-top:20px}@media(max-width:460px){.actions{flex-direction:column}.panel{padding:19px}}
+</style></head><body><main>
+<header><div class="eyebrow">A little magic for a new beginning</div><h1><span class="shine">Hello, 2027</span> ✨</h1><p class="sub">Make a beautiful New Year wish for someone special. Add their name, write from your heart, and share a little happiness.</p></header>
+<section class="panel"><div id="formArea">
+<label for="to">Who is this wish for?</label><input id="to" maxlength="40" placeholder="Their name">
+<label for="from">Your name</label><input id="from" maxlength="40" placeholder="Your name (optional)">
+<label for="message">Your New Year message</label><textarea id="message" maxlength="400" placeholder="May 2027 bring you endless smiles, beautiful memories and everything your heart hopes for..."></textarea>
+<label for="theme">Choose a vibe</label><select id="theme"><option>✨</option><option>💗</option><option>🎆</option><option>🌙</option></select>
+<button class="primary wide" id="make">Create my wish ✨</button></div>
+<div class="result" id="result"><div class="wish"><div class="emoji" id="emoji">✨</div><div class="eyebrow">A wish made just for you</div><h2 id="greeting"></h2><p id="wishtext"></p><p class="from" id="signature"></p></div>
+<div class="actions"><button class="primary" id="share">Share this wish ↗</button><button class="secondary" id="copy">Copy link</button></div><button class="secondary wide" id="edit">Make another wish</button></div></section>
+<p class="tiny">Made with love · A fresh start, a brighter year</p><footer>Free personal New Year wish maker</footer></main>
+<script>
+const $=id=>document.getElementById(id),fallback="May this year bring you endless smiles, beautiful memories, good health and everything your heart hopes for. Keep shining!";
+function show(d,write=true){d={to:(d.to||"Someone special").slice(0,40),from:(d.from||"").slice(0,40),message:(d.message||fallback).slice(0,400),theme:d.theme||"✨"};$("emoji").textContent=d.theme;$("greeting").textContent="Happy New Year, "+d.to+"!";$("wishtext").textContent=d.message;$("signature").textContent=d.from?"With love, "+d.from:"With warm wishes";$("formArea").style.display="none";$("result").style.display="block";if(write){location.hash=btoa(unescape(encodeURIComponent(JSON.stringify(d))))}}
+$("make").onclick=()=>{let to=$("to").value.trim();if(!to){$("to").focus();return}show({to,from:$("from").value.trim(),message:$("message").value.trim()||fallback,theme:$("theme").value})};
+$("edit").onclick=()=>{history.replaceState(null,"",location.pathname);$("result").style.display="none";$("formArea").style.display="block"};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$("copy").textContent="Copied ✓";setTimeout(()=>$("copy").textContent="Copy link",1600)}catch(e){prompt("Copy your link",location.href)}};
+$("share").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"A New Year wish for you ✨",url:location.href})}catch(e){}}else $("copy").click()};
+try{if(location.hash){let d=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));show(d,false)}}catch(e){}
+</script></body></html>
